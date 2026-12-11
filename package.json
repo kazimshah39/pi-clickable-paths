@@ -1,0 +1,18 @@
+{
+  "name": "pi-clickable-paths",
+  "version": "0.1.0",
+  "description": "Turn existing local file paths in Pi replies into clickable links.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "keywords": ["pi-package", "pi-extension", "hyperlinks", "herdr"],
+  "files": ["src/"],
+  "pi": { "extensions": ["src/extension.js"] },
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "micromark-util-decode-string": "^2.0.1"
+  }
+}
