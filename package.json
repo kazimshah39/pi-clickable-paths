@@ -1,12 +1,20 @@
 {
   "name": "pi-clickable-paths",
   "version": "0.1.0",
-  "description": "Turn existing local file paths in Pi replies into clickable links.",
+  "description": "Open local files and folders straight from Pi replies, with line and column links.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
-  "keywords": ["pi-package", "pi-extension", "hyperlinks", "herdr"],
-  "files": ["src/"],
+  "author": "Kazim Shah (https://github.com/kazimshah39)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kazimshah39/pi-clickable-paths.git"
+  },
+  "homepage": "https://github.com/kazimshah39/pi-clickable-paths#readme",
+  "bugs": { "url": "https://github.com/kazimshah39/pi-clickable-paths/issues" },
+  "engines": { "node": ">=22.19.0" },
+  "keywords": ["pi-package", "pi-extension", "pi-coding-agent", "terminal", "file-links", "hyperlinks", "herdr"],
+  "files": ["src/", "CHANGELOG.md"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "pi": { "extensions": ["src/extension.js"] },
   "scripts": { "test": "node --test" },
   "dependencies": {

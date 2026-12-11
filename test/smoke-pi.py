@@ -17,6 +17,7 @@ import time
 
 PROJECT = Path(__file__).resolve().parents[1]
 PI = os.environ.get('PI_TEST_BIN') or shutil.which('pi')
+SOURCE = os.environ.get('PI_TEST_SOURCE', str(PROJECT))
 with tempfile.TemporaryDirectory(prefix='pi-click-paths-') as directory:
     root = Path(directory).resolve()
     (root / 'src').mkdir()
@@ -41,8 +42,8 @@ with tempfile.TemporaryDirectory(prefix='pi-click-paths-') as directory:
     agent = root / 'agent'
     agent.mkdir()
     # Verify normal installed-package discovery, not just an explicit -e import.
-    subprocess.run([PI, '--agent-dir', str(agent), 'install', str(PROJECT)], cwd=root,
-                   check=True, stdout=subprocess.DEVNULL, timeout=15)
+    subprocess.run([PI, '--agent-dir', str(agent), 'install', SOURCE], cwd=root,
+                   check=True, timeout=90)
     env = {key: value for key, value in os.environ.items()
            if key in ('PATH', 'HOME', 'LC_ALL', 'LANG', 'TMPDIR', 'SHELL')}
     env.update(TERM='xterm-256color', TERM_PROGRAM='herdr', COLORTERM='truecolor',

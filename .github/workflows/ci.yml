@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Test the packed extension in real Pi
+        shell: bash
+        run: |
+          set -euo pipefail
+          staging="$RUNNER_TEMP/pi-smoke"
+          mkdir -p "$staging"
+          archive=$(npm pack --pack-destination "$staging" --quiet)
+          npm install --prefix "$staging" --no-audit --no-fund \
+            @earendil-works/pi-coding-agent@1.9.1 "$staging/$archive"
+          PI_TEST_BIN="$staging/node_modules/.bin/pi" \
+          PI_TEST_SOURCE="$staging/node_modules/pi-clickable-paths" \
+            /usr/bin/python3 test/smoke-pi.py
